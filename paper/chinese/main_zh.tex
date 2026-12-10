@@ -1,34 +1,29 @@
 \documentclass[preprint,12pt,nopreprintline]{elsarticle}
-\usepackage{amssymb,amsmath,booktabs,url,hyperref,lineno,float,array,graphicx}
+\usepackage{amssymb,amsmath,booktabs,url,float,array,graphicx}
 \usepackage{xeCJK}
 \setCJKmainfont{Noto Serif CJK SC}
 \setCJKsansfont{Noto Sans CJK SC}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
-\journal{Geodata and AI}
+\usepackage[pdfencoding=auto]{hyperref}
 \begin{document}
 \begin{frontmatter}
 \title{基于测井曲线的储层参数容差感知预测：\\表征互补性、决策敏感性与离线迁移边界}
-\author[aff1]{陈旻杰\fnref{fn1}\corref{cor1}}
-\ead{1269736732@qq.com}
+\author[aff1]{陈旻杰\fnref{fn1}}
 \author[aff2]{辛嘉威\fnref{fn1}}
 \author[aff1]{吴乘风}
+\author[aff3]{Linzhu Li\corref{cor1}}
+\ead{LL3256@nyu.edu}
 
 \fntext[fn1]{共同第一作者。}
-\cortext[cor1]{通讯作者。}
+\cortext[cor1]{通讯作者（ORCID: 0000-0002-9076-5853）。}
 
 \affiliation[aff1]{organization={中国石油西南油气田分公司},city={成都},postcode={610051},country={中国}}
 \affiliation[aff2]{organization={中国电信股份有限公司北京分公司},city={北京},country={中国}}
+\affiliation[aff3]{organization={Civil, Urban \& Environmental Engineering Department, New York University},addressline={6 MetroTech Center},city={Brooklyn},state={NY},postcode={11201},country={USA}}
 \begin{abstract}
 利用电缆测井曲线定量预测储层物性参数是地下地质储层表征的基础核心任务，同时极具挑战性。该挑战源于连续回归目标与离散默认态边界的并存，以及实际工程评价指标中天然存在的非对称性——在此评价体系下，标准的均方误差（MSE）损失函数会系统性偏离工业容差评价准则。在此，我们系统研究了一种模块化预测框架，该框架深度耦合了目标专用梯度提升决策树（GBDT）、全井深层时序网络、条件目标分布估计以及指标对齐动作解码机制。所提方法在两个相互独立的离线实测油田基准上进行了全面评估：公开的北海 Volve/PDDA 基准（包含 9 口训练井与 4 口测试井）以及包含 80 口训练井与 10 口全盲测井的内部工业数据集。在公开 Volve 基准上，引入含水饱和度联合门控的目标专用树模型取得了 0.10619 的合并均方根误差（RMSE），优于 5 条常规测井曲线随机森林基线（0.11082），明显优于高容量的 18 阶段双主干时序级联网络（0.14695）。在内部工业基准上，通过分层概率融合有机集成决策树与时序模型，将五折按井分组的复合评分从 80.88 提升至 81.63。为了确证上述性能增益源于真实的架构互补机制而非超参数调优造成的偶然波动，我们在完全冻结基学习器且保持交叉验证折划分完全一致的前提下，执行了受控留一模块消融实验、模块交互测试，并系统遍历了融合权重、决策阈值、外部门控参数及渗透率离散化分辨率（$K \in \{30, 60, 120\}$ 分位数分箱）。实证结果表明，性能增益表现出高度的目标特异性：例如，时序预测分布为含水饱和度带来了显著收益，但对孔隙度回归的贡献为零；此外，完整的深层时序流水线在规模受限的 9 口公开训练井上出现了显著的负迁移与泛化崩溃。本项研究立足于跨 94 口井、逾 83 万测井深度点的现场实测电缆曲线与专家精细解释的测井物性真值，证实了指标对齐动作解码与基于表征特异性的分层融合能够带来目标依赖且条件稳定的性能优势，同时明确界定了深层时序架构在地下储层表征中的具体迁移边界。核心方法、受控消融与敏感性分析均在正文中深入阐明，探索性诊断与扩展表格见补充材料。
 \end{abstract}
-\begin{highlights}
-\item 指标对齐解码将预测分布直接关联至工程实际评分标准。
-\item 决策树与时序表征在多储层物性目标上展现出显著的功能互补性。
-\item 受控消融实验在基学习器完全冻结条件下有效剥离了单一模块的独立贡献。
-\item 系统敏感性分析量化了决策阈值与分箱分辨率变动下的模型稳定性。
-\item 跨双层离线实测基准的综合评估揭示了依赖于数据规模的模型迁移性边界。
-\end{highlights}
 \begin{keyword}
 测井曲线 \sep 储层表征 \sep 预测分布 \sep 梯度提升 \sep 敏感性分析 \sep 按井分组验证
 \end{keyword}
@@ -310,7 +305,7 @@ Volve 上的完整 v4 时序链 & RMSE：0.14695 对比 0.10619 (树) & 小样�
 本研究系统构建并论证了一种基于测井曲线的储层物性容差感知预测评估体系。在公开 Volve 基准上，配备含水饱和度联合门控的目标专用树模型取得了 0.10619 的领先合并 RMSE，而复杂的 18 阶段时序网络在小样本下未能成功迁移（RMSE 为 0.14695）。在内部 80 口井工业基准上，分层树--时序融合将复合效用总分显著拉升至 81.63。严格受控的消融实验与系统敏感性分析确证：性能的提升本质上源于状态边界门控与高精度数值回归之间的表征互补，同时深刻揭示了单目标异质性与阈值敏感性特征。
 
 \section*{CRediT 作者贡献声明}
-\textbf{陈旻杰}：概念构思、方法设计、软件研发、实验验证、理论分析、调查研究、数据整理、论文初稿起草、论文评审与修改。\textbf{辛嘉威}：概念构思、方法设计、软件研发、实验验证、理论分析、调查研究、论文评审与修改。\textbf{吴乘风}：调查研究、数据整理、资源协调、监督指导、论文评审与修改。
+\textbf{陈旻杰}：概念构思、方法设计、软件研发、实验验证、理论分析、调查研究、数据整理、论文初稿起草、论文评审与修改。\textbf{辛嘉威}：概念构思、方法设计、软件研发、实验验证、理论分析、调查研究、论文评审与修改。\textbf{吴乘风}：调查研究、数据整理、资源协调、监督指导、论文评审与修改。\textbf{Linzhu Li}：概念构思、方法设计、监督指导、论文评审与修改。
 
 \section*{利益冲突声明}
 作者声明不存在已知会影响本文所汇报工作的任何相互冲突的经济利益或个人人际关系。

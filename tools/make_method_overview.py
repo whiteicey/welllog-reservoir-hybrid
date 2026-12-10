@@ -1,6 +1,6 @@
 """Create a clean, publication-grade conceptual method overview diagram.
 
-Elsevier Geodata and AI style:
+Preprint manuscript figure style:
 - Clean, uncluttered 4-stage horizontal pipeline
 - Symmetrical layout and perfectly aligned orthogonal connection arrows
 - Crisp typography with ample margins and zero text overflow

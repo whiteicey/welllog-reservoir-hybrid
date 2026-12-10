@@ -18,7 +18,7 @@ for name in ['main','supplement']:
         'sha256':sha(pdf),
     }
     assert checks[name]['unresolved']==0 and not checks[name]['undefined_references']
-assert checks['main']['pages'] in {23, 24} and checks['supplement']['pages']==7
+assert checks['main']['pages'] in {22, 23, 24} and checks['supplement']['pages']==7
 paper_files = {}
 for p in sorted((ROOT/'paper/current').rglob('*')):
     if not p.is_file() or p.suffix in {'.log','.aux','.out'} or p.name=='manifest.json':
@@ -35,7 +35,7 @@ for base in ['paper/current','experiments/reviewer_response','experiments/public
 for name in ['make_reviewer_sensitivity_figure.py','make_public_figure.py','make_full_v4_styled.py','make_division_clear_figure.py','make_method_overview.py','make_model_family_figure.py','make_drift_styled.py','paper_style.py']:
     files[f'tools/{name}'] = record(ROOT/'tools'/name)
 manifest = {
-    'release_date':'2026-11-19',
+    'release_date':'2026-12-10',
     'source_of_truth':'paper/current',
     'verification':checks,
     'unit_tests':{'test_audit_v35':15,'status':'passed'},

@@ -1,30 +1,25 @@
-%% Focused revision addressing offline scope, sensitivity, ablation and information density.
+%% Preprint manuscript: tolerance-aware reservoir property prediction.
 \documentclass[preprint,12pt,nopreprintline]{elsarticle}
-\usepackage{amssymb,amsmath,booktabs,url,hyperref,lineno,float,array,graphicx}
-\journal{Geodata and AI}
+\usepackage{amssymb,amsmath,booktabs,url,float,array,graphicx}
+\usepackage[pdfencoding=auto]{hyperref}
 \begin{document}
 \begin{frontmatter}
 \title{Tolerance-Aware Reservoir Property Prediction from Wireline Logs:\\Representation Complementarity, Decision Sensitivity, and Offline Transfer}
-\author[aff1]{Minjie Chen\fnref{fn1}\corref{cor1}}
-\ead{1269736732@qq.com}
+\author[aff1]{Minjie Chen\fnref{fn1}}
 \author[aff2]{Jiawei Xin\fnref{fn1}}
 \author[aff1]{Chengfeng Wu}
+\author[aff3]{Linzhu Li\corref{cor1}}
+\ead{LL3256@nyu.edu}
 
 \fntext[fn1]{These authors contributed equally to this work.}
-\cortext[cor1]{Corresponding author.}
+\cortext[cor1]{Corresponding author (ORCID: 0000-0002-9076-5853).}
 
 \affiliation[aff1]{organization={PetroChina Southwest Oil \& Gasfield Company},city={Chengdu},postcode={610051},country={China}}
 \affiliation[aff2]{organization={China Telecom Corporation Limited Beijing Branch},city={Beijing},country={China}}
+\affiliation[aff3]{organization={Civil, Urban \& Environmental Engineering Department, New York University},addressline={6 MetroTech Center},city={Brooklyn},state={NY},postcode={11201},country={USA}}
 \begin{abstract}
 Predicting petrophysical reservoir properties from wireline logging curves is an essential yet challenging task in subsurface characterization. The challenge stems from the co-existence of continuous regression targets and discrete default-state boundaries, as well as the asymmetry inherent in operational evaluation metrics where standard squared-error loss diverges from industrial tolerance criteria. Here, we investigate a modular predictive framework that couples target-specific gradient-boosted trees, whole-well deep sequence networks, conditional target distribution estimation, and metric-aligned action decoding. The methodology is evaluated on two distinct offline field-data benchmarks: the public North Sea Volve/PDDA benchmark (comprising nine training boreholes and four test wells) and an internal industrial dataset spanning 80 training wells and ten blind test boreholes. On the public Volve benchmark, a target-specific tree model equipped with a joint water-saturation gate achieves a pooled root-mean-squared error (RMSE) of 0.10619, outperforming the five-log random-forest baseline (0.11082) and substantially improving upon a high-capacity 18-stage dual-backbone sequence chain (0.14695). On the internal benchmark, integrating tree and sequence models via hierarchical probabilistic fusion elevates the five-fold well-grouped composite score from 80.88 to 81.63. To establish whether these performance gains reflect genuine architectural mechanisms rather than hyperparameter sensitivity or cherry-picked configurations, we conduct controlled leave-one-module-out ablations, module interaction tests, and systematic sweeps across fusion weights, decision thresholds, external gating parameters, and permeability discretization resolutions ($K \in \{30, 60, 120\}$ quantile bins). All controlled comparisons freeze base learners and preserve identical cross-validation folds. The empirical findings reveal that performance gains are distinctly target-dependent—for instance, sequence distributions provide substantial benefits for water saturation but exhibit zero contribution to porosity regression. Furthermore, the complete deep sequence pipeline fails to transfer to the limited nine-well public training set. This study constitutes an empirical investigation grounded in extensive field-measured wireline logging curves and expert-interpreted petrophysical ground truth across 94 boreholes, establishing that metric-aligned action decoding and representation-specific fusion yield target-dependent, conditionally stable performance advantages, while delineating explicit transfer boundaries for deep sequence architectures in subsurface reservoir characterization. The core methodology, controlled ablations, and sensitivity analyses are established in the main text, while exploratory diagnostics and extended tables are catalogued in the supplementary material.
 \end{abstract}
-\begin{highlights}
-\item Metric-aligned decoding links predictive distributions directly to operational scores.
-\item Tree and sequence representations exhibit functional complementarity across targets.
-\item Controlled ablations isolate module-specific contributions under frozen base learners.
-\item Systematic sensitivity sweeps quantify stability across thresholds and bin resolutions.
-\item Offline benchmarks reveal data-regime-dependent model transfer.
-\end{highlights}
 \begin{keyword}
 well logs \sep reservoir characterization \sep predictive distributions \sep gradient boosting \sep sensitivity analysis \sep well-grouped validation
 \end{keyword}
@@ -306,7 +301,7 @@ To place these findings in rigorous engineering context, the operational boundar
 This study presents a comprehensive evaluation of tolerance-aware reservoir property prediction from wireline logs. On public Volve data, a target-specific tree with joint $\mathrm{SW}$ gating achieves the leading pooled RMSE of 0.10619, while the complex 18-stage sequence network fails to transfer effectively (RMSE 0.14695). On the internal 80-well benchmark, hierarchical tree--sequence fusion raises the composite score to 81.63. Controlled ablations and systematic sensitivity sweeps confirm that these performance improvements are driven by complementary state-boundary gating and robust value estimation, while exposing target-level heterogeneity and threshold sensitivities.
 
 \section*{CRediT authorship contribution statement}
-\textbf{Minjie Chen}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing. \textbf{Jiawei Xin}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing -- review \& editing. \textbf{Chengfeng Wu}: Investigation, Data curation, Resources, Supervision, Writing -- review \& editing.
+\textbf{Minjie Chen}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing. \textbf{Jiawei Xin}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing -- review \& editing. \textbf{Chengfeng Wu}: Investigation, Data curation, Resources, Supervision, Writing -- review \& editing. \textbf{Linzhu Li}: Conceptualization, Methodology, Supervision, Writing -- review \& editing.
 
 \section*{Declaration of competing interests}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.

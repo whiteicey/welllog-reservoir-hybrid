@@ -1,7 +1,7 @@
 """Shared, restrained visual style for the reservoir-property manuscript."""
 import matplotlib as mpl
 
-# Unified academic palette for Geodata and AI (Elsevier)
+# Unified academic palette for well-log reservoir prediction figures
 NAVY = "#2F5D8A"      # Primary / Trees / Baseline models / Main structures
 BLUE = "#7FA8C9"      # Distribution models / Secondary variants / Context
 TEAL = "#4C8C82"      # Joint SW Gate / Sequence networks / Refined heads

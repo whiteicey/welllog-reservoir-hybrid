@@ -8,8 +8,11 @@ authors:
     given-names: Jiawei
   - family-names: Wu
     given-names: Chengfeng
-date-released: 2026-11-19
+  - family-names: Li
+    given-names: Linzhu
+date-released: 2026-12-10
 repository-code: https://github.com/whiteicey/welllog-reservoir-hybrid
+url: https://arxiv.org/abs/2612.10411
 keywords:
   - well logs
   - reservoir characterization
@@ -17,4 +20,4 @@ keywords:
   - gradient boosting
   - sensitivity analysis
   - well-grouped validation
-notes: "Minjie Chen and Jiawei Xin contributed equally. DOI and formal publication metadata are not yet assigned."
+notes: "Minjie Chen and Jiawei Xin contributed equally; Linzhu Li is the corresponding author. arXiv:2612.10411."

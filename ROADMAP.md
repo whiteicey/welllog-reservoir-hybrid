@@ -1,6 +1,6 @@
 # ROADMAP · 队友阅读指南
 
-目的：让接手的人 30 分钟内知道**做过什么、什么有效、什么无效、还能做什么**。§0 是当前状态；第 1–2 节保留 v1–v3 已验证证据为历史遗留层（80 训练井 × 5 折、723,556 完整三标签行；图号指向 `docs/report_v3_optimization.md`）；当前主线为 v7（[docs/drift_augmented_gate_transplant_20261009.md](docs/drift_augmented_gate_transplant_20261009.md)）与论文 v2（[docs/paper/main_v2.pdf](docs/paper/main_v2.pdf)）。
+目的：让接手的人 30 分钟内知道**做过什么、什么有效、什么无效、还能做什么**。§0 是当前状态；第 1–2 节保留 v1–v3 已验证证据为历史遗留层（80 训练井 × 5 折、723,556 完整三标签行；图号指向 `docs/report_v3_optimization.md`）；当前主线为 v7（[docs/drift_augmented_gate_transplant_20261009.md](docs/drift_augmented_gate_transplant_20261009.md)）与现役预印本手稿（[`paper/current/main.pdf`](paper/current/main.pdf)）。
 
 ## 0. 当前优先事项（2026-10-10，取代 10-09 版）
 
@@ -8,7 +8,7 @@
 
 - **漂移增强 SW 头修复已完成（v7，A 83.8506 = −0.082）**：CatBoost 新门控 + 80 训练井 ×3 漂移增强（扰动模型按基础漂移实测定标）+ B′ 换位组合；伪漂移 OOF 上表现为漂移敏感度 −0.69 → −0.03（塌 95%）、B′ 净拿 SW +1.36 vs 基座；**A 榜不传导，是第 7 次系统性观测**。[docs/drift_augmented_gate_transplant_20261009.md](docs/drift_augmented_gate_transplant_20261009.md) 有完整证据 + 三大科学发现（漂移 = 井间自然变异 · 伤害在门不在值 · 扰动打掉 95%）。
 - **悖论诊断全套**：[docs/paradox_dl_fusion_20261008.md](docs/paradox_dl_fusion_20261008.md) + 机读证据（[results/dl_fusion/](results/dl_fusion/) + [results/drift_sw/](results/drift_sw/)）。
-- **论文 v2 完成**：[docs/paper/main_v2.pdf](docs/paper/main_v2.pdf)（29 页、13 图统一新样）+ [main_v2.tex](docs/paper/main_v2.tex) + Markdown 镜像；附投前清单：作者信息、DOI 校验、主题分类、cover letter。
+- **现役手稿归档**：统一维护在 [`paper/current/main.pdf`](paper/current/main.pdf) 与 `supplement.pdf`（已清除早期过期草稿）。
 - **v3.5 归档**：只收到源码+结果 ZIP（a83.2960），无匹配权重/OOF，修复（128 行异常标签、NN 分箱语义混用）改用独立 v3.6 修复版，不动原归档。
 
 **后续方向终审**（按优先级）：

@@ -3,11 +3,12 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Reproducibility](https://img.shields.io/badge/Reproducibility-Verified-success.svg)](reproducibility/public_volve/)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.10411-b31b1b.svg)](https://arxiv.org/abs/2612.10411)
 [![Source of Truth: paper/current](https://img.shields.io/badge/Manuscript-paper%2Fcurrent-orange.svg)](paper/current/)
 
 > **Tolerance-Aware Reservoir Property Prediction from Wireline Logs: Representation Complementarity, Decision Sensitivity, and Offline Transfer**  
-> *Minjie Chen, Jiawei Xin, Chengfeng Wu*  
-> Preprint submitted to *Geodata and AI*
+> *Minjie Chen, Jiawei Xin, Chengfeng Wu, Linzhu Li*  
+> Preprint: [arXiv:2612.10411](https://arxiv.org/abs/2612.10411)
 
 ---
 
@@ -38,12 +39,12 @@
 ```
 welllog-reservoir-hybrid/
 ├── paper/                          # 论文手稿与补充材料
-│   ├── current/                    # 英文投稿稿件（Source of Truth，24 页主文 + 7 页补充材料）
+│   ├── current/                    # 英文手稿（Source of Truth，22 页主文 + 7 页补充材料）
 │   │   ├── main.pdf / main.tex     # 英文主论文 PDF 与 LaTeX 源码
 │   │   ├── supplement.pdf / .tex   # 英文补充材料 PDF 与源码
 │   │   ├── figures/                # 论文全部矢量图件与绘图源数据
 │   │   └── manifest.json           # 稿件文件 SHA-256 完整性清单
-│   ├── chinese/                    # 中文完整对照版本（20 页主文 + 7 页补充材料）
+│   ├── chinese/                    # 中文完整对照版本（20 页主文 + 6 页补充材料）
 │   │   ├── main_zh.pdf / .tex      # 中文主论文 PDF 与源码
 │   │   └── supplement_zh.pdf / .tex# 中文补充材料 PDF 与源码
 │   └── README.md                   # 论文目录说明
@@ -111,11 +112,14 @@ python tools/make_public_figure.py
 如果您在研究中参考了本项目的算法设计、实验数据或论文成果，请按如下格式引用：
 
 ```bibtex
-@article{chen2026tolerance,
+@misc{chen2026tolerance,
   title={Tolerance-Aware Reservoir Property Prediction from Wireline Logs: Representation Complementarity, Decision Sensitivity, and Offline Transfer},
-  author={Chen, Minjie and Xin, Jiawei and Wu, Chengfeng},
-  journal={Geodata and AI},
+  author={Chen, Minjie and Xin, Jiawei and Wu, Chengfeng and Li, Linzhu},
   year={2026},
+  eprint={2612.10411},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2612.10411},
   note={Minjie Chen and Jiawei Xin contributed equally to this work.}
 }
 ```

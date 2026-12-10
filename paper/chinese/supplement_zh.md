@@ -1,11 +1,11 @@
 # 补充材料：基于测井曲线的储层参数容差感知预测：表征互补性、决策敏感性与离线迁移边界
 
-**作者**：陈旻杰$^{1,*,\dagger}$，辛嘉威$^{2,\dagger}$，吴乘风$^1$  
+**作者**：陈旻杰$^{1,\dagger}$，辛嘉威$^{2,\dagger}$，吴乘风$^1$，Linzhu Li$^{3,*}$  
 **单位**：  
 1. 中国石油西南油气田分公司，四川成都 610051  
 2. 中国电信股份有限公司北京分公司，北京  
-$^\dagger$ 共同第一作者；$^*$ 通讯作者（邮箱：1269736732@qq.com）  
-**期刊**：*Geodata and AI*
+3. Civil, Urban \& Environmental Engineering Department, New York University, 6 MetroTech Center, Brooklyn, NY 11201, USA  
+$^\dagger$ 共同第一作者；$^*$ 通讯作者（邮箱：LL3256@nyu.edu，ORCID：0000-0002-9076-5853）  
 
 ---
 

@@ -249,7 +249,7 @@ D 的嵌套选择结果（5 个外折各自独立选出，配置高度一致）�
 
 ---
 
-## 11. 论文创新点与投稿方向（见 `paper_draft_geodata_ai.md`）
+## 11. 论文创新点与写作方向（现役手稿见 `paper/current/`）
 
 创新点（按证据强度排序）：
 
@@ -258,7 +258,7 @@ D 的嵌套选择结果（5 个外折各自独立选出，配置高度一致）�
 3. **树-序列分工的混合架构**：用受控实验证明 GBDT 在逐点条件分布上占优、整井序列网络在层段边界/薄层判别上占优（门控错误率下降 40%），并用嵌套融合把两者结合，而不是相互替代。
 4. **联合储层状态建模**：将三个目标的默认值门控统一为 4 状态问题，利用标签间 99.98% 的一致性。
 
-投稿方向：用户指定 **Geodata and AI**（Elsevier）。期刊侧重地质工程/岩土，但明确列出 geophysics、benchmarking、trustworthy AI；本工作属"数据驱动地下表征 + 基准评测下的方法学"，可以投，写作上需强调（a）基准/竞赛评测的可比性与可复现性，（b）标签不可辨识性的诊断对实践者的意义，(c) 指标对齐决策对工程决策的价值。要求：摘要 ≤250 词，1～7 个关键词，双盲评审，Word 单栏或 LaTeX，参考文献带 DOI，须含生成式 AI 使用声明。
+写作方向定位：面向地球物理测井与数据科学交叉领域的预印本与后续目标期刊；写作上需强调（a）基准/竞赛评测的可比性与可复现性，（b）标签不可辨识性的诊断对实践者的意义，(c) 指标对齐决策对工程决策的价值。要求：结构化摘要、规范关键词、LaTeX 排版、参考文献带 DOI，并附带生成式 AI 使用声明。
 
 ---
 
@@ -307,7 +307,7 @@ D 的嵌套选择结果（5 个外折各自独立选出，配置高度一致）�
 - `submission_v3/ablations/slot2_v3gate_v2cont.zip`、`slot3_v2gate_v3cont.zip`、`slot4_v3_noNN.zip`（提交槽 2～4）
 - `solution_v3_fable/`：全部实验代码（harness、CV 复现、诊断、变体、序列网络、融合、最终训练/推理/校验/打包）
 - `solution_v3_fable/reports/server_json/`：26 个实验结果 JSON（供论文作图/制表）
-- `solution_v3_fable/reports/v3_optimization_report.md`（本报告）、`paper_draft_geodata_ai.md`（论文初稿）
+- `solution_v3_fable/reports/v3_optimization_report.md`（本报告）、早期论文初稿记录（现役主手稿位于 `paper/current/`）
 
 ## 15. 全来源融合 assembly F0（05:42 更新，[已验证]）
 
@@ -555,7 +555,7 @@ submission_code.zip
 
 ### 21.2 论文
 
-`reports/paper_latex/main.tex`（Elsevier elsarticle，numbered refs）已含全部章节：引言、数据与指标、方法（含 v1/v2 基线、DTW 对齐方法）、可辨识性审计、结果（决策层、分布模型、状态模型、序列网络、嵌套融合、盲井）、类型井与对齐（新增第 6 节）、Volve 迁移（第 7 节，含表 8）、讨论、结论、AI 声明、数据可用性。
+早期手稿架构（`numbered refs`）已含全部章节：引言、数据与指标、方法（含 v1/v2 基线、DTW 对齐方法）、可辨识性审计、结果（决策层、分布模型、状态模型、序列网络、嵌套融合、盲井）、类型井与对齐（新增第 6 节）、Volve 迁移（第 7 节，含表 8）、讨论、结论、AI 声明、数据可用性。
 在服务器 TeX Live 2022 上 `latexmk -pdf` 编译通过：23 页、8 图、8 表、10 条参考文献全部解析，无未定义引用；宽表用 `resizebox` 压入版心。编译产物 `main.pdf`（436 KB）已回传本地。
 投稿前仍需：作者与单位、数据可用性链接、参考文献 DOI 逐条核对（`refs.bib` 中 CatBoost/LightGBM/TCN 条目为会议/预印本，需核实页码）、Volve 节措辞审校。
 

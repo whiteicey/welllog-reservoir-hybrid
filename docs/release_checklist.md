@@ -28,8 +28,7 @@ python tools/sanitize_before_public.py --apply   # 再改写（检查 diff 后�
 
 - [ ] README 顶部更新为最终战报（A 最佳 83.9361、14 次提交终审、论文 31 页 14 图）
 - [ ] CHANGELOG 已修复编码（2026-10-18 UTF-8 修复 + 最终战役条目）
-- [ ] `docs/paper/main_v2.pdf` 为最新编译版本（31 页、0 警告）
-- [ ] 论文占位符填完：作者块、数据可用性 URL/DOI、致谢
+- [ ] `paper/current/main.pdf` 为最新编译版本（22 页主文 + 7 页补充材料）
 - [ ] 清理工作区临时脚本（均为 `_*.py`，已在 .gitignore 或删除）
 - [ ] `requirements.txt` 覆盖服务器 venv 关键依赖（torch/numpy/pandas/sklearn/catboost/lightgbm）
 - [ ] 增加 `CITATION.cff`（论文正式发表后补 DOI）
@@ -37,7 +36,7 @@ python tools/sanitize_before_public.py --apply   # 再改写（检查 diff 后�
 ## 4. 复现性
 
 - [ ] README「快速开始」：数据放置方式、环境安装、一键复现论文图/表脚本
-- [ ] 论文图脚本：`docs/paper/make_fig14.py` 等；旧 1–13 图由历史脚本生成（保留 CSV 快照）
+- [ ] 论文图脚本：`tools/make_*.py`（均附汇总 JSON 数据点）
 - [ ] 确定性声明：推理 SHA256 manifest 与固定种子说明
 - [ ] 论文 §实验 每个数字对应脚本/JSON 路径核对表（至少覆盖主表）
 
