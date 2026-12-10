@@ -3,7 +3,7 @@
 本目录归档论文预印本手稿及其补充材料（LaTeX 排版）：
 
 - **`current/` (现役英文主手稿 - Source of Truth)**:
-  - 主论文 PDF: [`main.pdf`](current/main.pdf)（22 页）
+  - 主论文 PDF: [`main.pdf`](current/main.pdf)（23 页）
   - 补充材料 PDF: [`supplement.pdf`](current/supplement.pdf)（7 页）
   - LaTeX 源码与图件: `main.tex`, `supplement.tex`, `figures/`
   - 完整性校验清单: `manifest.json`

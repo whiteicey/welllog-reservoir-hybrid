@@ -39,7 +39,7 @@
 ```
 welllog-reservoir-hybrid/
 ├── paper/                          # 论文手稿与补充材料
-│   ├── current/                    # 英文手稿（Source of Truth，22 页主文 + 7 页补充材料）
+│   ├── current/                    # 英文手稿（Source of Truth，23 页主文 + 7 页补充材料）
 │   │   ├── main.pdf / main.tex     # 英文主论文 PDF 与 LaTeX 源码
 │   │   ├── supplement.pdf / .tex   # 英文补充材料 PDF 与源码
 │   │   ├── figures/                # 论文全部矢量图件与绘图源数据
