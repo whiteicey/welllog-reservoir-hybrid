@@ -28,7 +28,7 @@
 
 \section{Public Volve benchmark extended details}
 \label{sec:supp-public}
-This section provides extended results for the public North Sea Volve/PDDA benchmark reproduction across nine training boreholes and four released test boreholes. All models were trained from scratch without internal industrial data or pretrained weights. Table~\ref{tab:public-metrics} and Fig.~\ref{fig:supp-public} compare pooled RMSE and auxiliary tolerance diagnostics across five model variants, and Table~\ref{tab:public-wells} reports per-well RMSE across the four test boreholes.
+This section presents extended results for the public North Sea Volve benchmark across nine training boreholes and four released test boreholes. All models were trained from scratch without internal industrial data or pretrained weights. Table~\ref{tab:public-metrics} and Fig.~\ref{fig:supp-public} compare pooled RMSE and auxiliary tolerance diagnostics across five model variants, and Table~\ref{tab:public-wells} reports per-well RMSE across the four test boreholes.
 
 \input{public_table.tex}
 
@@ -43,7 +43,7 @@ For historical context, top entries in the 2021 SPWLA PDDA competition \cite{fu2
 
 \section{Detailed target breakdown of the public v4 boundary case}
 \label{sec:supp-v4}
-To characterize the behavior of high-capacity sequence models under limited borehole counts, the complete 18-stage v4 pipeline was trained from scratch on the nine public training wells. The three terminal heads (\texttt{por\_anchored}, \texttt{perm\_split}, and \texttt{sw\_density}) were mapped to $\mathrm{PHIF}$, $\mathrm{SW}$, and $\mathrm{VSH}$, respectively, with checkpoints selected independently across three well-grouped folds by validation loss.
+To characterize the behavior of high-capacity sequence models under limited borehole counts, the complete 18-stage v4 pipeline was trained from scratch on the nine public training wells. The terminal heads ({\small\texttt{por\_anchored}}, {\small\texttt{perm\_split}}, and {\small\texttt{sw\_density}}) predict $\mathrm{PHIF}$, $\mathrm{SW}$, and $\mathrm{VSH}$, respectively, with checkpoints selected across three well-grouped folds by validation loss.
 
 \begin{table}[H]
 \centering
@@ -121,7 +121,7 @@ The analyses distinguish three complementary forms of empirical uncertainty:
 \begin{enumerate}
 \item \textbf{Spatial well-bootstrap confidence intervals}: Paired bootstrap resampling ($B=1,000$) resamples entire boreholes with replacement, quantifying spatial sampling variability conditional on the fitted model weights.
 \item \textbf{Random seed handling}: In the matched $\mathrm{PERM}$ bin-count experiments ($K \in \{30, 60, 120\}$), each configuration uses the same two fixed seeds, five-fold splits, and 1,200 boosting iterations, evaluated as a two-seed ensemble. Because the stored baseline fusion OOF arrays are pre-averaged across seeds, between-seed variance is not separately decomposed from well-level bootstrap variance.
-\item \textbf{Post-hoc sensitivity sweeps}: Parameter sweeps across mixing weights, gating thresholds, and bin counts characterize local performance stability on existing folds rather than constituting independent blind tests.
+\item \textbf{Post-hoc sensitivity sweeps}: Sweeps over mixing weights, gating thresholds, and bin counts assess local stability on existing folds rather than forming independent blind tests.
 \end{enumerate}
 
 \bibliographystyle{elsarticle-num}

@@ -3,31 +3,24 @@
   "source_of_truth": "paper/current",
   "verification": {
     "main": {
-      "pages": 20,
+      "pages": 21,
       "unresolved": 0,
       "undefined_references": false,
       "overfull_pt": [
         2.61108,
-        8.31313,
         4.45885,
-        11.81111,
-        1.0061,
-        4.94098,
-        36.14035
+        5.27333
       ],
-      "sha256": "ccb446ade9ae34db9b6716cacd08c68848ba0727fa4e5b53ae66011d3ed7819e"
+      "sha256": "5fdf58e68727f54b7f448b3fb9706fd8a97c0efb9c535e1ffb38852e8231517b"
     },
     "supplement": {
       "pages": 7,
       "unresolved": 0,
       "undefined_references": false,
       "overfull_pt": [
-        2.61108,
-        11.92502,
-        25.48923,
-        9.41559
+        2.61108
       ],
-      "sha256": "be559aed275bb953e8393714840f44c101db84ed33434f9d286cdc3a9937aeb1"
+      "sha256": "0abc74db97d7ad24f0b24ff1567af655c263bdc7ee82a9c187789a01ff73ff74"
     }
   },
   "unit_tests": {
@@ -47,7 +40,7 @@
   "files": {
     "README.md": {
       "bytes": 8023,
-      "sha256": "53cabb4ab2fdc3a5920b348a570aa173005abd2f40550b9bba6878458f570d22"
+      "sha256": "4904d776c0af80b7eadf63adb882399026b49a0034b2ae48d93ff2da0149d18f"
     },
     "AGENTS.md": {
       "bytes": 1544,
@@ -59,27 +52,27 @@
     },
     "RELEASE_AUDIT.md": {
       "bytes": 2786,
-      "sha256": "2a14613114c38c93c9efc34f045dec579c090e5cb7d7cbf271cec54dd96d23d6"
+      "sha256": "2913e6caec4ceece1a669e44f267c78d2244eb17a18fe54c6b8bd8d2857eff0f"
     },
     "docs/reviewer_response.md": {
       "bytes": 3310,
       "sha256": "90c6fbcdf6e6ea1915ca6f73c862621625d5f7a1e18ba4238c40dc55f1683a32"
     },
     "docs/main_contact_preview.png": {
-      "bytes": 1759043,
-      "sha256": "7c51c8c519c45a63c2c9992948c55b8feaf9019c95448098a469643c88dbcc15"
+      "bytes": 1830257,
+      "sha256": "777765b89f73faf8035de7db3bd5ab87284a706717be136d231d367f81decb17"
     },
     "docs/supplement_contact_preview.png": {
-      "bytes": 413979,
-      "sha256": "d8cef05f78d97f34f517aa929b425e0fba7e6469f87c62231ebd3d03918c3e77"
+      "bytes": 411522,
+      "sha256": "2957c5c13d7cd3e709f50a7939315131ec39bb2105700f86a242064fa3edf39c"
     },
     "external/pdda2021/run_transfer_pdda2021.py": {
       "bytes": 21415,
       "sha256": "a0c28d915d8107d3203d4aa64b23063fd5fdef786c0442e013b49149345307ac"
     },
     "tools/finalize_github_release.py": {
-      "bytes": 3169,
-      "sha256": "fa39cd235d4181f6e6bd069b39c53b54a2d1f640a2fc5463c714c020c11d9cb0"
+      "bytes": 3173,
+      "sha256": "ea64802c5f12349276dc4b44946771b061e2f6b5b9190d13b7ee512ce95d3cb2"
     },
     "paper\\current\\elsarticle-num.bst": {
       "bytes": 30958,
@@ -126,16 +119,16 @@
       "sha256": "a2224756c11e6d6c78e2fb5898c63bbf0ae0b739201cf1b636849fc57e47cf46"
     },
     "paper\\current\\figures\\fig_method_overview.pdf": {
-      "bytes": 56557,
-      "sha256": "569fa1c07020e457a789a8f880ebb969c2b34ccec992539805a424671000ea27"
+      "bytes": 56528,
+      "sha256": "d077cc26623ea2ae32aae217f188902de2e376845731a8f50032f7ac8b1b2152"
     },
     "paper\\current\\figures\\fig_method_overview.png": {
-      "bytes": 477243,
-      "sha256": "d06e4af37017e23241a65e48652a1d990eaf18f1c45cfa909c6135907e580c6f"
+      "bytes": 474212,
+      "sha256": "36d24d862207efefcc7722fc307a865af5768fcbfc4ffd865a45a6fdc51da186"
     },
     "paper\\current\\figures\\fig_method_overview_data.json": {
       "bytes": 293,
-      "sha256": "ccc7a6ff529fd840d926960a32d9ad458f7f409e46ec7ea3177e4d9221259be8"
+      "sha256": "636b9537b0dee4d0b33c01255d81efe4163411326c3de0372e2220605dc71538"
     },
     "paper\\current\\figures\\fig_model_family_comparison.pdf": {
       "bytes": 20061,
@@ -178,16 +171,16 @@
       "sha256": "8caaaf56f551a84c3d2b30968bfa8e1961b7b3cc0557ced06057461175138d77"
     },
     "paper\\current\\main.pdf": {
-      "bytes": 513302,
-      "sha256": "ccb446ade9ae34db9b6716cacd08c68848ba0727fa4e5b53ae66011d3ed7819e"
+      "bytes": 523205,
+      "sha256": "5fdf58e68727f54b7f448b3fb9706fd8a97c0efb9c535e1ffb38852e8231517b"
     },
     "paper\\current\\main.tex": {
-      "bytes": 39892,
-      "sha256": "56985467c3e82065dffff73ba8789d8520fa1836ae45dd73cab3a8921285ead7"
+      "bytes": 42090,
+      "sha256": "542f85630d55b9475e23b4d34f59f9055fe9fea75def42723c70b04da4a205f9"
     },
     "paper\\current\\manifest.json": {
-      "bytes": 5644,
-      "sha256": "41c8e04e8d63a107657530134961108c3c0a7e0d4a038b5eba62b44b942f449a"
+      "bytes": 5515,
+      "sha256": "c1ea6d955a8505d2b5ca5f14893b50f15fc3466b6867061578d6b76476e8329b"
     },
     "paper\\current\\public_table.tex": {
       "bytes": 1514,
@@ -195,7 +188,7 @@
     },
     "paper\\current\\README.md": {
       "bytes": 1190,
-      "sha256": "e643930cb1a49f12300c83e33ea23b83dd42cdfdcc189520984f72571bf4486c"
+      "sha256": "ce2490b2629572c742cbeb8f487af1627fff577f9f953e82075535092d4baba4"
     },
     "paper\\current\\refs.bib": {
       "bytes": 9013,
@@ -206,12 +199,12 @@
       "sha256": "74bccdbbc20574596cbfe735e2031324d8eacc8884e0d1d5e0b55399533e636b"
     },
     "paper\\current\\supplement.pdf": {
-      "bytes": 274958,
-      "sha256": "be559aed275bb953e8393714840f44c101db84ed33434f9d286cdc3a9937aeb1"
+      "bytes": 276386,
+      "sha256": "0abc74db97d7ad24f0b24ff1567af655c263bdc7ee82a9c187789a01ff73ff74"
     },
     "paper\\current\\supplement.tex": {
-      "bytes": 9581,
-      "sha256": "80633b19d8eaed3da3d50ec569db870e7e843d9c0bd8ffb00396e0861619dad5"
+      "bytes": 9525,
+      "sha256": "1dc5ca3e84b69ff10b605a294313992a3929e9f85cbb4c3b1f6c8084b6884aa2"
     },
     "experiments\\ablation_sensitivity\\external_weight_sensitivity.py": {
       "bytes": 4912,
@@ -446,8 +439,8 @@
       "sha256": "b011471935845c69315f79d363f93d81d56855e3eb18c14e329462e290354675"
     },
     "tools/make_method_overview.py": {
-      "bytes": 13319,
-      "sha256": "568fd282de2ce669883a77c70ead5590dbdce6e2fe88b9c16c810f19d4aef000"
+      "bytes": 13330,
+      "sha256": "cf2f747342b8362901b24995a9aa922327013a0f621439e86305856dd61efb8b"
     },
     "tools/make_model_family_figure.py": {
       "bytes": 2562,

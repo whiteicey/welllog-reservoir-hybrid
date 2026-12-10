@@ -172,7 +172,7 @@ def create_figure():
     ax.text(9.95 + 2.60/2, 2.47, r"$\hat{a}_{\mathrm{RMSE}} = \mathbb{E}[y] = \sum_{j=1}^K p_j y_j$",
             ha="center", va="center", fontsize=6.2, color=NAVY)
     ax.text(9.95, 2.25, "Industrial Utility Maximizer:", fontsize=6.2, fontweight="bold", color=DARK)
-    ax.text(9.95 + 2.60/2, 2.04, r"$a_t^* = \arg\max_{a \in \mathcal{A}_t} \sum_{j=1}^K p_j \, U_t(a, y_j)$",
+    ax.text(9.95 + 2.60/2, 2.04, r"${a}_{t}^{\,\ast} = \arg\max_{a \in \mathcal{A}_t} \sum_{j=1}^K p_j \, U_t(a, y_j)$",
             ha="center", va="center", fontsize=6.2, fontweight="bold", color=RED)
     ax.text(9.95, 1.76, "• Utility-optimal action resolves asymmetry", fontsize=5.9, color="#4A5660")
 
@@ -201,11 +201,11 @@ def create_figure():
     # Bottom single unified caption bar
     ax.text(6.50, 0.12,
             "Workflow summary: Multi-view inputs feed dual backbones; outputs are fused on the probability simplex; metric-aligned decoding yields optimal scalar parameters.",
-            ha="center", va="center", fontsize=7.8, fontweight="semibold", color="#3E4C59")
+            ha="center", va="center", fontsize=7.2, fontweight="semibold", color="#3E4C59")
 
     # Save
-    fig.savefig(OUT / "fig_method_overview.pdf", bbox_inches="tight", pad_inches=0.03)
-    fig.savefig(OUT / "fig_method_overview.png", dpi=300, bbox_inches="tight", pad_inches=0.03)
+    fig.savefig(OUT / "fig_method_overview.pdf", bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(OUT / "fig_method_overview.png", dpi=300, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
     meta = {

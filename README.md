@@ -39,12 +39,12 @@
 ```
 welllog-reservoir-hybrid/
 ├── paper/                          # 论文手稿与补充材料
-│   ├── current/                    # 英文手稿（Source of Truth，20 页主文 + 7 页补充材料）
+│   ├── current/                    # 英文手稿（Source of Truth，21 页主文 + 7 页补充材料）
 │   │   ├── main.pdf / main.tex     # 英文主论文 PDF 与 LaTeX 源码
 │   │   ├── supplement.pdf / .tex   # 英文补充材料 PDF 与源码
 │   │   ├── figures/                # 论文全部矢量图件与绘图源数据
 │   │   └── manifest.json           # 稿件文件 SHA-256 完整性清单
-│   ├── chinese/                    # 中文完整对照版本（19 页主文 + 6 页补充材料）
+│   ├── chinese/                    # 中文完整对照版本（20 页主文 + 6 页补充材料）
 │   │   ├── main_zh.pdf / .tex      # 中文主论文 PDF 与源码
 │   │   └── supplement_zh.pdf / .tex# 中文补充材料 PDF 与源码
 │   └── README.md                   # 论文目录说明

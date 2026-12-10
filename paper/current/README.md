@@ -2,7 +2,7 @@
 
 唯一现役稿件为：
 
-- `main.tex` / `main.pdf`：英文主文，20 页；
+- `main.tex` / `main.pdf`：英文主文，21 页；
 - `supplement.tex` / `supplement.pdf`：英文补充材料，7 页；
 - `refs.bib`：参考文献；
 - `public_table.tex`：公开 Volve 表格；
