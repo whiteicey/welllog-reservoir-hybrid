@@ -2,7 +2,7 @@
 
 唯一现役稿件为：
 
-- `main.tex` / `main.pdf`：英文主文，23 页；
+- `main.tex` / `main.pdf`：英文主文，20 页；
 - `supplement.tex` / `supplement.pdf`：英文补充材料，7 页；
 - `refs.bib`：参考文献；
 - `public_table.tex`：公开 Volve 表格；
@@ -10,7 +10,7 @@
 
 题目：*Tolerance-Aware Reservoir Property Prediction from Wireline Logs: Representation Complementarity, Decision Sensitivity, and Offline Transfer*。
 
-作者：Minjie Chen、Jiawei Xin、Chengfeng Wu；Minjie Chen 与 Jiawei Xin 共同一作。
+作者：Minjie Chen、Jiawei Xin、Chengfeng Wu、Linzhu Li（通讯作者）；Minjie Chen 与 Jiawei Xin 共同一作。
 
 ## 构建
 

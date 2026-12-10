@@ -2,7 +2,7 @@
 
 ## Current source of truth
 - Current manuscript: `paper/current/main.tex` and `main.pdf`; supplement: `paper/current/supplement.tex` and `supplement.pdf`.
-- Reviewer-response experiments: `experiments/reviewer_response/`.
+- Controlled ablation & sensitivity experiments: `experiments/ablation_sensitivity/`.
 - Public Volve reproduction: `reproducibility/public_volve/`.
 - Historical papers and competition narratives are archival, not current instructions.
 

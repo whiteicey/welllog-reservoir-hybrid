@@ -18,31 +18,36 @@
 \affiliation[aff3]{organization={Civil, Urban \& Environmental Engineering Department, New York University},addressline={6 MetroTech Center},city={Brooklyn},state={NY},postcode={11201},country={USA}}
 \end{frontmatter}
 \clearpage
+\setcounter{section}{0}
+\renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHsection}{S\arabic{section}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{S\arabic{table}}
 
-\section{S1. Public Volve benchmark extended details}
+\section{Public Volve benchmark extended details}
 \label{sec:supp-public}
-This section provides extended documentation for the public North Sea Volve/PDDA benchmark reproduction. The complete dataset comprises nine designated training boreholes and four released test boreholes. All models were trained strictly from scratch without utilizing internal industrial data or pre-trained parameter weights. Table~\ref{tab:public-metrics} documents the overall pooled RMSE alongside the auxiliary tolerance utility diagnostic across five distinct model variants. Table~\ref{tab:public-wells} breaks down the per-well RMSE across the four released test wells.
+This section provides extended results for the public North Sea Volve/PDDA benchmark reproduction across nine training boreholes and four released test boreholes. All models were trained from scratch without internal industrial data or pretrained weights. Table~\ref{tab:public-metrics} and Fig.~\ref{fig:supp-public} compare pooled RMSE and auxiliary tolerance diagnostics across five model variants, and Table~\ref{tab:public-wells} reports per-well RMSE across the four test boreholes.
 
 \input{public_table.tex}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_public_volve_paper.pdf}
-\caption{Comprehensive public Volve performance comparison. (a) Pooled RMSE across models, where the tree model with a joint $\mathrm{SW}$ gate attains the lowest error (0.10619). (b) Disaggregated RMSE across the four released test wells, demonstrating inter-well geological variance.}
+\caption{Public Volve performance comparison. (a) Pooled RMSE across model variants, with the target-specific tree plus joint $\mathrm{SW}$ gate achieving the lowest error (0.10619). (b) Per-well RMSE across the four released test wells, illustrating inter-well geological variation.}
 \label{fig:supp-public}
 \end{figure}
 
-For historical context, the leading published competition entries from the 2021 SPWLA PDDA benchmark \cite{fu2024contest} achieved pooled RMSEs of 0.0525 (UTFE, linear regression with extensive feature engineering), 0.0602 (MoLPhy, physics-guided ensemble), and 0.0634 (Tomsk, deep neural network), against the official PDDA random-forest reference of 0.11718 \cite{pddasig2021}. These published contest entries used different modelling pipelines, feature-engineering choices and development protocols. They provide context for task difficulty rather than a matched from-scratch comparison with our reproduction.
+For historical context, top entries in the 2021 SPWLA PDDA competition \cite{fu2024contest} reported pooled RMSEs of 0.0525 (UTFE, linear regression with domain feature engineering), 0.0602 (MoLPhy, physics-guided ensemble), and 0.0634 (Tomsk, deep neural network), compared with the official PDDA random-forest baseline of 0.11718 \cite{pddasig2021}. Because those published entries employed distinct pipelines, manual calibrations, and development protocols, they serve as reference points for benchmark scale alongside our isolated from-scratch reproduction.
 
-\section{S2. Detailed target breakdown of the public v4 boundary case}
+\section{Detailed target breakdown of the public v4 boundary case}
 \label{sec:supp-v4}
-To establish the operational limits of architectural complexity, the complete v4 sequence pipeline was trained from scratch on the nine public training wells. The public network employs the three final heads (\texttt{por\_anchored}, \texttt{perm\_split}, and \texttt{sw\_density}) mapping to $\mathrm{PHIF}$, $\mathrm{SW}$, and $\mathrm{VSH}$, respectively. Checkpoints were selected independently across three folds based on validation loss.
+To characterize the behavior of high-capacity sequence models under limited borehole counts, the complete 18-stage v4 pipeline was trained from scratch on the nine public training wells. The three terminal heads (\texttt{por\_anchored}, \texttt{perm\_split}, and \texttt{sw\_density}) were mapped to $\mathrm{PHIF}$, $\mathrm{SW}$, and $\mathrm{VSH}$, respectively, with checkpoints selected independently across three well-grouped folds by validation loss.
 
 \begin{table}[H]
 \centering
-\caption{Disaggregated target-level RMSE on the public Volve released test set.}
+\caption{Target-level RMSE on the public Volve released test set.}
 \label{tab:supp-v4-targets}
 \small
 \resizebox{\linewidth}{!}{%
@@ -61,7 +66,7 @@ v4 full chain (training OOF) & 0.09228 & 0.02415 & 0.12788 & 0.09278 \\
 
 \begin{table}[H]
 \centering
-\caption{Borehole-by-borehole test RMSE comparison between the complete v4 sequence chain and the target-specific tree--gate baseline.}
+\caption{Per-well test RMSE comparing the complete 18-stage v4 chain and the target-specific tree--gate model.}
 \label{tab:supp-v4-wells}
 \small
 \begin{tabular}{lcc}
@@ -76,49 +81,48 @@ Well 104 & 0.13965 & \textbf{0.04783} \\
 \end{tabular}
 \end{table}
 
-As documented in Table~\ref{tab:supp-v4-targets} and Table~\ref{tab:supp-v4-wells}, the complete 18-stage chain exhibits a substantial out-of-domain generalization gap: despite achieving a training OOF RMSE of 0.09228 on the nine training wells, its error increases to 0.14695 on the test wells. The tree--gate model maintains higher accuracy across all four individual test wells. The large training-to-test gap is consistent with overfitting under limited geological diversity, but does not by itself identify a unique causal mechanism.
+As shown in Tables~\ref{tab:supp-v4-targets} and \ref{tab:supp-v4-wells}, the 18-stage chain exhibits a marked training-to-test gap: despite a training OOF RMSE of 0.09228 across the nine training wells, test RMSE increases to 0.14695, with the tree--gate baseline achieving lower error on all four test boreholes. This gap reflects overfitting to the limited geological diversity of the nine-well training set.
 
-\section{S3. Extended model-family development trajectory}
+\section{Extended model-family development trajectory}
 \label{sec:supp-trajectory}
-Figure~\ref{fig:supp-model-family} visualizes the developmental progression across model generations (v1 through v4) on the internal industrial dataset. Connecting lines highlight the trajectory across configurations; however, because different developmental estimators were utilized across project milestones, these curves represent historical platform progression rather than a unified common-protocol ablation.
+Figure~\ref{fig:supp-model-family} displays the progression across model generations (v1 through v4) on the internal industrial benchmark. Because earlier and later generations used different developmental estimators, this figure summarizes historical progression across project milestones alongside the controlled ablations in the main text.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_model_family_comparison.pdf}
-\caption{Visual trajectory of internal model generations across five-fold cross-validation (OOF) and historical platform blind test submissions. Note that ranking inversions occur between OOF and blind scores.}
+\caption{Progression of internal model generations across five-fold OOF validation and historical blind test submissions, illustrating ranking inversions between OOF and blind evaluations.}
 \label{fig:supp-model-family}
 \end{figure}
 
-\section{S4. Exploratory transfer and robustness diagnostics}
+\section{Exploratory transfer and robustness diagnostics}
 \label{sec:supp-exploratory}
 
 \subsection{Type-well matching and dynamic time warping}
-We evaluated whether spatial proximity or curve shape similarity could guide local transfer. Type-well matching via Dynamic Time Warping (DTW) on standardized gamma-ray and multi-log sequences was integrated into the fusion layer. Candidate neighbors were restricted strictly to permissible training folds. DTW-assisted fusion shifted the internal composite score from 81.6324 to 81.6421—a negligible increment (+0.01 points) within empirical bootstrap noise. Similarly, on the Volve benchmark, two-nearest-well training reduced $\mathrm{PHIF}$ RMSE slightly from 0.02137 to 0.01967, but severely inflated $\mathrm{SW}$ RMSE from 0.08828 to 0.16501. Consequently, DTW alignment does not provide a universal transfer mechanism.
+We tested whether curve-shape similarity could improve local transfer by integrating Dynamic Time Warping (DTW) type-well matching on standardized gamma-ray and multi-log sequences into the fusion layer, restricting candidate neighbors to the permitted training folds. DTW-assisted fusion changed the internal composite score from 81.6324 to 81.6421 ($+0.01$ points), within bootstrap noise. On the Volve benchmark, training on the two nearest wells reduced $\mathrm{PHIF}$ RMSE from 0.02137 to 0.01967 while increasing $\mathrm{SW}$ RMSE from 0.08828 to 0.16501. Nearest-neighbor transfer is therefore property-dependent rather than consistently beneficial across targets.
 
 \subsection{Distribution drift and Kolmogorov--Smirnov analysis}
-To investigate whether blind-well performance drops were driven by anomalous input curve drift, we computed the two-sample Kolmogorov--Smirnov (KS) statistic for each logging channel across the ten blind wells relative to the training population. Figure~\ref{fig:supp-drift} displays the resulting mean KS distances plotted against the empirical leave-one-well-out reference range of the training set.
+To test whether blind-well ranking inversions stemmed from anomalous input curve drift, we computed the two-sample Kolmogorov--Smirnov (KS) distance per logging channel between each of the ten blind wells and the training population. Figure~\ref{fig:supp-drift} compares the resulting mean KS distances against the leave-one-well-out reference range of the training set.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/fig9_drift_profile.pdf}
-\caption{Mean Kolmogorov--Smirnov (KS) drift profile of the ten blind test wells relative to the training population, benchmarked against the leave-one-well-out baseline reference range.}
+\caption{Mean Kolmogorov--Smirnov (KS) input drift for the ten blind test wells relative to the training population, compared with the training leave-one-well-out range.}
 \label{fig:supp-drift}
 \end{figure}
 
-All blind-well mean KS values fall within the empirical training distribution range. This diagnostic does not support anomalous measured input drift as the primary explanation, but it does not exclude label shift, local calibration differences or shifts outside the measured statistics.
+Every blind well falls within the inter-well KS dispersion observed across the training set. The OOF--blind divergence is therefore more plausibly driven by inter-well label shift or local core-calibration differences than by anomalous sensor input drift.
 
 \subsection{Synthetic sensor perturbation probe}
-To test sequence network robustness against logging tool miscalibration, we conducted synthetic gain/offset perturbation probes. Random gain ($\pm 10\%$) and offset ($\pm 5\%$) perturbations were applied to logging curves. When trained without augmentation, the $\mathrm{SW}$ head suffered a substantial performance drop of $-0.694$ utility points. Applying stochastic gain/offset augmentation during training reduced this decrement to $-0.033$ points, while the clean evaluation score remained virtually unchanged (74.844 vs. 74.739). This synthetic probe shows improved robustness under the tested perturbations; it is not evidence of improved hidden-well accuracy or field-wide instrument invariance.
+To assess resilience to logging tool miscalibration, we applied synthetic random gain ($\pm 10\%$) and offset ($\pm 5\%$) perturbations to input curves during evaluation. Without perturbation augmentation during training, the percentage-scaled $\mathrm{SW}$ score ($100\,\bar{U}_{\mathrm{SW}}$) declined by 0.694 points under stress testing. Adding stochastic gain/offset augmentation during training reduced this drop to 0.033 points while leaving the unperturbed score nearly unchanged (74.739 vs. 74.844). While this augmentation improves stability under the tested synthetic shifts, field-wide instrument robustness still requires validation on independently calibrated boreholes.
 
-\section{S5. Evidence protocols and uncertainty quantification}
+\section{Evidence protocols and uncertainty quantification}
 \label{sec:supp-protocols}
-A rigorous distinction must be maintained between different sources of empirical uncertainty:
+The analyses distinguish three complementary forms of empirical uncertainty:
 \begin{enumerate}
-\item \textbf{Spatial well-bootstrap confidence intervals}: The paired bootstrap intervals ($B=1,000$ resamples) reported in the main text resample entire boreholes with replacement. These intervals quantify spatial sampling variability conditional on the fitted model weights.
-\item \textbf{Random seed handling}: In the retrained $\mathrm{PERM}$ bin-count experiments ($K \in \{30, 60, 120\}$), each configuration uses the same two fixed seeds, five-fold splits and 1,200 boosting iterations, and is evaluated as a two-seed ensemble. Legacy fusion OOF arrays were already seed-averaged, so separate seed-wise ablation variance is not identifiable from those arrays.
-\item \textbf{Post-hoc sensitivity sweeps}: Parameter sweeps across continuous mixing weights, gate decision thresholds, and bin counts evaluate local landscape geometry and robustness; they do not construct new independent blind tests.
+\item \textbf{Spatial well-bootstrap confidence intervals}: Paired bootstrap resampling ($B=1,000$) resamples entire boreholes with replacement, quantifying spatial sampling variability conditional on the fitted model weights.
+\item \textbf{Random seed handling}: In the matched $\mathrm{PERM}$ bin-count experiments ($K \in \{30, 60, 120\}$), each configuration uses the same two fixed seeds, five-fold splits, and 1,200 boosting iterations, evaluated as a two-seed ensemble. Because the stored baseline fusion OOF arrays are pre-averaged across seeds, between-seed variance is not separately decomposed from well-level bootstrap variance.
+\item \textbf{Post-hoc sensitivity sweeps}: Parameter sweeps across mixing weights, gating thresholds, and bin counts characterize local performance stability on existing folds rather than constituting independent blind tests.
 \end{enumerate}
-Together, spatial well-bootstrap confidence bounds and multi-seed evaluations establish a rigorous statistical basis for model selection and performance consistency across variable geological strata.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}

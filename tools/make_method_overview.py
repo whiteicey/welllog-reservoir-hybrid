@@ -66,24 +66,25 @@ def create_figure():
 
     # Top: Raw logging input pill
     block(0.33, 3.42, 2.44, 0.58, "Wireline Logging Curves", NAVY, TINT_NAVY)
-    ax.text(0.44, 3.68, "• 10 curves (GR, RT, RHOB, NPHI, etc.)", fontsize=6.4, color=DARK)
-    ax.text(0.44, 3.52, "• 0.125 m continuous depth sampling", fontsize=6.2, color="#52606A")
+    ax.text(0.44, 3.68, "• Multi-sensor logs (GR, RT, DEN, CNL)", fontsize=6.0, color=DARK)
+    ax.text(0.44, 3.52, "• Depth-indexed suites with validity masks", fontsize=5.9, color="#52606A")
 
     # Downward arrow to views (enlarged, distinct arrow scale)
     arrow(1.55, 3.39, 1.55, 3.19, NAVY, lw=1.1, mscale=11.5)
 
     # View A: Tabular features
-    block(0.33, 2.30, 2.44, 0.86, "Tabular View (145 Features)", NAVY, "#FFFFFF")
-    ax.text(0.44, 2.82, "• Lithology interaction ratios", fontsize=6.3, color=DARK)
-    ax.text(0.44, 2.64, "• Mineral cutoffs & extreme points", fontsize=6.3, color=DARK)
-    ax.text(0.44, 2.46, "• Multi-scale depth lags & differences", fontsize=6.3, color=DARK)
+    block(0.33, 2.30, 2.44, 0.86, "", NAVY, "#FFFFFF")
+    ax.text(0.45, 3.01, "Tabular View (113–237 Feat.)", ha="left", va="center", fontsize=6.9, fontweight="bold", color=NAVY)
+    ax.text(0.44, 2.80, "• Lithology & rock-physics ratios", fontsize=6.1, color=DARK)
+    ax.text(0.44, 2.62, "• Mineral cutoffs & extreme points", fontsize=6.1, color=DARK)
+    ax.text(0.44, 2.44, "• Multi-scale depth lags & differences", fontsize=6.1, color=DARK)
 
     # Arrow from Tabular to Sequence
     arrow(1.55, 2.27, 1.55, 2.11, TEAL, lw=0.95, mscale=10.0)
 
     # View B: Sequence tensor
-    block(0.33, 1.28, 2.44, 0.80, "Sequence View (32 Channels)", TEAL, "#FFFFFF")
-    ax.text(0.44, 1.74, "• Continuous depth tensor [B, L, 32]", fontsize=6.3, color=DARK)
+    block(0.33, 1.28, 2.44, 0.80, "Sequence View (32 / 145 Ch.)", TEAL, "#FFFFFF")
+    ax.text(0.44, 1.74, "• Whole-well tensor [B, L, C]", fontsize=6.3, color=DARK)
     ax.text(0.44, 1.56, "• Missing-sensor validity masks", fontsize=6.3, color=DARK)
     ax.text(0.44, 1.38, "• Stratigraphic depth context", fontsize=6.3, color=DARK)
 
@@ -99,19 +100,19 @@ def create_figure():
 
     # Stream A: Tree Engine (Top)
     block(3.38, 2.30, 2.54, 1.70, "Stream A: Tree Backbone", NAVY, TINT_NAVY)
-    ax.text(3.50, 3.65, "CatBoost & LightGBM Ensembles", fontsize=6.6, fontweight="bold", color=NAVY)
-    ax.text(3.50, 3.42, "• Direct mapping on 145 tabular features", fontsize=6.3, color=DARK)
-    ax.text(3.50, 3.20, "• Quantile loss for predictive uncertainty", fontsize=6.3, color=DARK)
-    ax.text(3.50, 2.98, "• Excels on non-default pay zones", fontsize=6.3, fontweight="semibold", color="#1F5B42")
-    ax.text(3.50, 2.68, r"• Output: $p_{\mathrm{tree}}(y \mid x)$ and gate $g_{\mathrm{tree}}$", fontsize=6.5, color=NAVY)
+    ax.text(3.50, 3.65, "CatBoost & LightGBM Ensembles", fontsize=6.5, fontweight="bold", color=NAVY)
+    ax.text(3.50, 3.42, "• Tabular features (113–237 dim)", fontsize=6.1, color=DARK)
+    ax.text(3.50, 3.20, "• Quantile-binned probabilities", fontsize=6.1, color=DARK)
+    ax.text(3.50, 2.98, "• Excels on non-default pay zones", fontsize=6.2, fontweight="semibold", color="#1F5B42")
+    ax.text(3.50, 2.68, r"• Output: $p_{\mathrm{tree}}(y \mid x)$ and logit $g_{\mathrm{tree}}$", fontsize=6.2, color=NAVY)
 
     # Stream B: Sequence Engine (Bottom)
     block(3.38, 0.45, 2.54, 1.70, "Stream B: Sequence Backbone", TEAL, TINT_TEAL)
-    ax.text(3.50, 1.80, "WellNet / ResU-Net Deep Networks", fontsize=6.6, fontweight="bold", color=TEAL)
-    ax.text(3.50, 1.57, "• 1D depthwise multiscale convolutions", fontsize=6.3, color=DARK)
-    ax.text(3.50, 1.35, "• Global context & boundary attention", fontsize=6.3, color=DARK)
-    ax.text(3.50, 1.13, "• Excels on baseline default cutoffs", fontsize=6.3, fontweight="semibold", color="#1F5B42")
-    ax.text(3.50, 0.83, r"• Output: $p_{\mathrm{seq}}(y \mid x)$ and gate $g_{\mathrm{seq}}$", fontsize=6.5, color=TEAL)
+    ax.text(3.50, 1.80, "WellNet / ResU-Net Networks", fontsize=6.6, fontweight="bold", color=TEAL)
+    ax.text(3.50, 1.57, "• 1D dilated & multiscale convolutions", fontsize=6.2, color=DARK)
+    ax.text(3.50, 1.35, "• Whole-well context & attention", fontsize=6.2, color=DARK)
+    ax.text(3.50, 1.13, "• Excels on default-state boundaries", fontsize=6.2, fontweight="semibold", color="#1F5B42")
+    ax.text(3.50, 0.83, r"• Output: $p_{\mathrm{seq}}(y \mid x)$ and logit $g_{\mathrm{seq}}$", fontsize=6.3, color=TEAL)
 
     # Straight horizontal connection arrows from Stage 1 into Stage 2 (stopping cleanly 0.04 before Stage 2)
     arrow(2.80, 2.73, 3.34, 2.73, NAVY, lw=1.1, mscale=9.5)
@@ -124,15 +125,15 @@ def create_figure():
 
     # Stream A State Block (Top)
     block(6.53, 2.96, 2.69, 1.04, "Stream A: Tabular State", NAVY, "#FFFFFF")
-    ax.text(6.65, 3.65, r"• Gate Logit: $g_{\mathrm{tree}} \in [0, 1]$", fontsize=6.4, color=DARK)
-    ax.text(6.65, 3.43, r"• Quantile Density: $p_{\mathrm{tree}}(y \mid x)$", fontsize=6.4, color=DARK)
-    ax.text(6.65, 3.21, "• Sharp pay boundaries & mineral peaks", fontsize=6.2, color="#4A5660")
+    ax.text(6.65, 3.65, r"• Default-State Logit: $g_{\mathrm{tree}} \in \mathbb{R}$", fontsize=6.3, color=DARK)
+    ax.text(6.65, 3.43, r"• Quantile Bins: $p_{\mathrm{tree}}(y \mid x) \in \Delta^{K-1}$", fontsize=6.2, color=DARK)
+    ax.text(6.65, 3.21, "• Local regression on continuous pay zones", fontsize=6.1, color="#4A5660")
 
     # Stream B State Block (Middle)
     block(6.53, 1.70, 2.69, 1.04, "Stream B: Sequence State", TEAL, "#FFFFFF")
-    ax.text(6.65, 2.39, r"• Gate Logit: $g_{\mathrm{seq}} \in [0, 1]$", fontsize=6.4, color=DARK)
-    ax.text(6.65, 2.17, r"• Gaussian Mixture: $p_{\mathrm{seq}}(y \mid x)$", fontsize=6.4, color=DARK)
-    ax.text(6.65, 1.95, "• Vertical stratigraphic continuity", fontsize=6.2, color="#4A5660")
+    ax.text(6.65, 2.39, r"• Default-State Logit: $g_{\mathrm{seq}} \in \mathbb{R}$", fontsize=6.3, color=DARK)
+    ax.text(6.65, 2.17, r"• Sequence Dist.: $p_{\mathrm{seq}}$ (bins v3 / mix v4)", fontsize=6.1, color=DARK)
+    ax.text(6.65, 1.95, "• Vertical stratigraphic & boundary context", fontsize=6.1, color="#4A5660")
 
     # Hierarchical Convex Fusion Node (Bottom)
     block(6.53, 0.45, 2.69, 1.03, "Hierarchical Distribution Fusion", PURPLE, TINT_PURPLE)
@@ -141,7 +142,7 @@ def create_figure():
     ax.add_patch(eq_patch)
     ax.text(6.63 + 2.49/2, 1.01, r"$p_{\mathrm{fused}}(y) = \alpha \cdot p_{\mathrm{tree}} + (1-\alpha) \cdot p_{\mathrm{seq}}$",
             ha="center", va="center", fontsize=7.2, fontweight="bold", color=PURPLE)
-    ax.text(6.65, 0.65, r"• Gate Fusion: $g^* = \sigma(w_t g_{\mathrm{tree}} + w_s g_{\mathrm{seq}})$", fontsize=6.4, color=TEAL)
+    ax.text(6.65, 0.65, r"• Gate Prob.: $p_{\mathrm{def}} = \sigma(w_t g_{\mathrm{tree}} + w_s g_{\mathrm{seq}})$", fontsize=6.2, color=TEAL)
 
     # Connections from Stage 2 into Stage 3 (stopping cleanly at 6.49 before 6.53)
     arrow(5.95, 3.48, 6.49, 3.48, NAVY, lw=1.1, mscale=9.5)
@@ -158,29 +159,29 @@ def create_figure():
 
     # Upper: Loss Kernel comparison
     block(9.83, 3.08, 2.84, 0.92, "1. Industrial Utility Metric", DARK, "#FFFFFF")
-    eq_u = FancyBboxPatch((9.95, 3.36), 2.60, 0.30, boxstyle="round,pad=0.01",
+    eq_u = FancyBboxPatch((9.95, 3.35), 2.60, 0.32, boxstyle="round,pad=0.01",
                           linewidth=0.7, edgecolor=RED, facecolor="#FDF4F3")
     ax.add_patch(eq_u)
-    ax.text(9.95 + 2.60/2, 3.51, r"$U(a, y) = \max\left(0, \, 1 - \frac{|a - y|}{\delta}\right)$",
-            ha="center", va="center", fontsize=7.0, fontweight="bold", color=RED)
-    ax.text(9.95, 3.20, r"• Metric tolerance band: zero utility outside $\pm\delta$", fontsize=6.2, color="#4A5660")
+    ax.text(9.95 + 2.60/2, 3.51, r"$U_t(a, y) = \max\left(0, \, 1 - \frac{|a - y|}{\delta_t (|y| + \varepsilon)}\right)$",
+            ha="center", va="center", fontsize=6.6, fontweight="bold", color=RED)
+    ax.text(9.95, 3.20, r"• Rel. tolerance (POR/SW); $\log_{10}$ ratio (PERM)", fontsize=6.0, color="#4A5660")
 
     # Middle: Action Decoders
     block(9.83, 1.66, 2.84, 1.30, "2. Dual Action Decoders", NAVY, TINT_NAVY)
-    ax.text(9.95, 2.64, "RMSE Benchmark (Conditional Mean):", fontsize=6.4, fontweight="bold", color=DARK)
-    ax.text(9.95 + 2.60/2, 2.46, r"$\hat{a}_{\mathrm{RMSE}} = \mathbb{E}[y] = \int y \, p_{\mathrm{fused}}(y) \, dy$",
-            ha="center", va="center", fontsize=6.6, color=NAVY)
-    ax.text(9.95, 2.24, "Industrial Utility Maximizer:", fontsize=6.4, fontweight="bold", color=DARK)
-    ax.text(9.95 + 2.60/2, 2.04, r"$\hat{a}^* = \arg\max_{a} \, \mathbb{E}_{y \sim p_{\mathrm{fused}}}[U(a, y)]$",
-            ha="center", va="center", fontsize=6.8, fontweight="bold", color=RED)
-    ax.text(9.95, 1.80, "• Utility-optimal action resolves asymmetry", fontsize=6.1, color="#4A5660")
+    ax.text(9.95, 2.65, "RMSE Benchmark (Conditional Mean):", fontsize=6.2, fontweight="bold", color=DARK)
+    ax.text(9.95 + 2.60/2, 2.47, r"$\hat{a}_{\mathrm{RMSE}} = \mathbb{E}[y] = \sum_{j=1}^K p_j y_j$",
+            ha="center", va="center", fontsize=6.2, color=NAVY)
+    ax.text(9.95, 2.25, "Industrial Utility Maximizer:", fontsize=6.2, fontweight="bold", color=DARK)
+    ax.text(9.95 + 2.60/2, 2.04, r"$a_t^* = \arg\max_{a \in \mathcal{A}_t} \sum_{j=1}^K p_j \, U_t(a, y_j)$",
+            ha="center", va="center", fontsize=6.2, fontweight="bold", color=RED)
+    ax.text(9.95, 1.76, "• Utility-optimal action resolves asymmetry", fontsize=5.9, color="#4A5660")
 
     # Bottom: Final Petrophysical Predictions
     block(9.83, 0.45, 2.84, 1.08, "3. Final Petrophysical Targets", PURPLE, "#FFFFFF")
     targets = [
-        ("POR", "Porosity (0 – 40%)", NAVY, TINT_NAVY),
-        ("PERM", "Permeability (mD, log)", TEAL, TINT_TEAL),
-        ("SW", "Water Saturation (0 – 100%)", PURPLE, TINT_PURPLE),
+        ("POR", "Porosity (% or fraction)", NAVY, TINT_NAVY),
+        ("PERM", "Permeability (mD, log10)", TEAL, TINT_TEAL),
+        ("SW", "Water Saturation (% or frac.)", PURPLE, TINT_PURPLE),
     ]
     for i, (tname, tdesc, tcol, tbg) in enumerate(targets):
         ty = 1.18 - i * 0.26
@@ -208,7 +209,7 @@ def create_figure():
     plt.close(fig)
 
     meta = {
-        "source": "main_v3.tex Sections 4.1--4.7; clean academic 4-stage methodology pipeline",
+        "source": "main.tex Methods; clean 4-stage methodology pipeline",
         "outputs": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in [OUT / "fig_method_overview.pdf", OUT / "fig_method_overview.png"]},
     }
     (OUT / "fig_method_overview_data.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")

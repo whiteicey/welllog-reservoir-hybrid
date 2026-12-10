@@ -9,7 +9,7 @@ import numpy as np
 from paper_style import apply_style, clean_axis, panel_label, NAVY, TEAL, BLUE
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "experiments" / "reviewer_response" / "results" / "v3_hybrid"
+SRC = ROOT / "experiments" / "ablation_sensitivity" / "results" / "v3_hybrid"
 OUT = ROOT / "paper" / "current" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 v2 = json.loads((SRC / "cv_v2_report.json").read_text(encoding="utf-8"))

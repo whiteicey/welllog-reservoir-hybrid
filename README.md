@@ -39,19 +39,19 @@
 ```
 welllog-reservoir-hybrid/
 ├── paper/                          # 论文手稿与补充材料
-│   ├── current/                    # 英文手稿（Source of Truth，23 页主文 + 7 页补充材料）
+│   ├── current/                    # 英文手稿（Source of Truth，20 页主文 + 7 页补充材料）
 │   │   ├── main.pdf / main.tex     # 英文主论文 PDF 与 LaTeX 源码
 │   │   ├── supplement.pdf / .tex   # 英文补充材料 PDF 与源码
 │   │   ├── figures/                # 论文全部矢量图件与绘图源数据
 │   │   └── manifest.json           # 稿件文件 SHA-256 完整性清单
-│   ├── chinese/                    # 中文完整对照版本（20 页主文 + 6 页补充材料）
+│   ├── chinese/                    # 中文完整对照版本（19 页主文 + 6 页补充材料）
 │   │   ├── main_zh.pdf / .tex      # 中文主论文 PDF 与源码
 │   │   └── supplement_zh.pdf / .tex# 中文补充材料 PDF 与源码
 │   └── README.md                   # 论文目录说明
 ├── reproducibility/                # 公开 Volve/PDDA 基准复现管线
 │   └── public_volve/               # 一键复现脚本、评测指标、运行环境与生成图件
 ├── experiments/                    # 实验源码与消融分析
-│   ├── reviewer_response/          # 留一模块消融 (LOMO)、门控敏感性、分箱分辨率实验
+│   ├── ablation_sensitivity/       # 留一模块消融 (LOMO)、门控敏感性、分箱分辨率实验
 │   └── public_v4/                  # 公开 Volve 上的 v4 双主干从头训练流水线
 ├── tools/                          # 图件渲染、发布审计与去敏感化工具
 ├── docs/                           # 技术备忘、审稿回应与历史演进记录
@@ -103,7 +103,7 @@ python tools/make_public_figure.py
 
 本研究严格遵循学术规范与数据合规要求：
 - **公开数据**：Volve/PDDA 数据遵循 Equinor Volve 开源协议，测试代码与真值完全公开；
-- **工业数据**：内部 80 口井工业数据集受企业保密协议与数据合规限制，不包含在公开仓库中。为保证实验透明度与科学可复核性，`experiments/reviewer_response/` 提供了全部受控消融与超参数遍历脚本、冻结配置参数、环境记录以及逐折输出的聚合 JSON 结果与哈希值。拥有授权的研究人员可通过设置 `WELLLOG_ROOT` 环境变量在本地数据环境上直接重跑复验。
+- **工业数据**：内部 80 口井工业数据集受企业保密协议与数据合规限制，不包含在公开仓库中。为保证实验透明度与科学可复核性，`experiments/ablation_sensitivity/` 提供了全部受控消融与超参数遍历脚本、冻结配置参数、环境记录以及逐折输出的聚合 JSON 结果与哈希值。拥有授权的研究人员可通过设置 `WELLLOG_ROOT` 环境变量在本地数据环境上直接重跑复验。
 
 ---
 

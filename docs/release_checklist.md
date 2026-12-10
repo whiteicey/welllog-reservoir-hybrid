@@ -28,7 +28,7 @@ python tools/sanitize_before_public.py --apply   # 再改写（检查 diff 后�
 
 - [ ] README 顶部更新为最终战报（A 最佳 83.9361、14 次提交终审、论文 31 页 14 图）
 - [ ] CHANGELOG 已修复编码（2026-10-18 UTF-8 修复 + 最终战役条目）
-- [ ] `paper/current/main.pdf` 为最新编译版本（23 页主文 + 7 页补充材料）
+- [ ] `paper/current/main.pdf` 为最新编译版本（20 页主文 + 7 页补充材料）
 - [ ] 清理工作区临时脚本（均为 `_*.py`，已在 .gitignore 或删除）
 - [ ] `requirements.txt` 覆盖服务器 venv 关键依赖（torch/numpy/pandas/sklearn/catboost/lightgbm）
 - [ ] 增加 `CITATION.cff`（论文正式发表后补 DOI）

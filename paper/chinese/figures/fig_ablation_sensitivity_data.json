@@ -8,7 +8,7 @@
     "perm_bins120_report.json": "c90fb172297461b371f1017c25f486fe4f74621d29e3b123d740bbc921f3760a"
   },
   "outputs": {
-    "reviewer_sensitivity.pdf": "e65df38096ca1d830b2280916240b06a12b9f726232483bdce318a55f9ed6c4d",
-    "reviewer_sensitivity.png": "badbfdeb8e315f175cc1e427dfd84e38d67e9d46fdc0af4ecf478d08672430c2"
+    "fig_ablation_sensitivity.pdf": "c6be4634379a953c3b20135742bc3546aadade6591399c17e513a44be1f42120",
+    "fig_ablation_sensitivity.png": "badbfdeb8e315f175cc1e427dfd84e38d67e9d46fdc0af4ecf478d08672430c2"
   }
 }

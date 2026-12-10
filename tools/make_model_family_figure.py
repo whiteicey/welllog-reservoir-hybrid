@@ -11,7 +11,7 @@ from paper_style import apply_style, clean_axis, NAVY, RED, GREY, DARK
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper" / "current" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
-R = json.loads((ROOT / "experiments" / "reviewer_response" / "results" / "model_family_comparison.json").read_text(encoding="utf-8"))["rows"]
+R = json.loads((ROOT / "experiments" / "ablation_sensitivity" / "results" / "model_family_comparison.json").read_text(encoding="utf-8"))["rows"]
 names = [r["short_label"] for r in R]
 oof = np.array([r["oof"] for r in R])
 blind = np.array([r["blind"] for r in R])
@@ -37,7 +37,7 @@ fig.savefig(OUT / "fig_model_family_comparison.pdf", bbox_inches="tight")
 fig.savefig(OUT / "fig_model_family_comparison.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
 meta = {
-    "source": "experiments/reviewer_response/results/model_family_comparison.json",
+    "source": "experiments/ablation_sensitivity/results/model_family_comparison.json",
     "note": "Only the v1–v4 comparison is shown. OOF and historical blind records are paired observations, not a conversion or a common-protocol ranking.",
     "layout": "Horizontal paired observations; value labels sit above points with extra bottom-axis clearance.",
     "outputs": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in [OUT / "fig_model_family_comparison.pdf", OUT / "fig_model_family_comparison.png"]},

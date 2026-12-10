@@ -1,7 +1,7 @@
 {
-  "source": "main_v3.tex Sections 4.1--4.7; clean academic 4-stage methodology pipeline",
+  "source": "main.tex Methods; clean 4-stage methodology pipeline",
   "outputs": {
-    "fig_method_overview.pdf": "b9406efc7f1f3f283265dbf76d339be974740be1727c7849fb25cf25ab4809b4",
-    "fig_method_overview.png": "45681135239348a54d21456b61ae83389824f5e75f4b36dd5b712c6a0f297612"
+    "fig_method_overview.pdf": "569fa1c07020e457a789a8f880ebb969c2b34ccec992539805a424671000ea27",
+    "fig_method_overview.png": "d06e4af37017e23241a65e48652a1d990eaf18f1c45cfa909c6135907e580c6f"
   }
 }

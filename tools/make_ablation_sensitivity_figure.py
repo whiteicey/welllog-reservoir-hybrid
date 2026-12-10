@@ -1,4 +1,4 @@
-"""Build the reviewer-response sensitivity and controlled-ablation figure."""
+"""Build the sensitivity and controlled-ablation figure."""
 from pathlib import Path
 import ast,hashlib,json
 import numpy as np
@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from paper_style import apply_style,clean_axis,panel_label,NAVY,TEAL,PURPLE,GREY,RED,DARK
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'experiments/reviewer_response/results';OUT=ROOT/'paper/current/figures'
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'experiments/ablation_sensitivity/results';OUT=ROOT/'paper/current/figures'
 
 def read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 
@@ -49,8 +49,8 @@ def main():
  for k in keys:
   e=fusion['module_effects_vs_full'][k];vals.append(e['effect']);lo.append(e['effect']-e['ci95'][0]);hi.append(e['ci95'][1]-e['effect'])
  x=np.arange(4);ax.errorbar(x,vals,yerr=[lo,hi],fmt='o',color=NAVY,capsize=3,ms=5,lw=1.1);ax.axhline(0,color=DARK,lw=.8);ax.set_xticks(x,labels);ax.set_ylabel('Full − ablated total (points)');panel_label(ax,'f','Controlled fusion module effects');clean_axis(ax)
- fig.savefig(OUT/'reviewer_sensitivity.pdf',bbox_inches='tight');fig.savefig(OUT/'reviewer_sensitivity.png',dpi=240,bbox_inches='tight');plt.close(fig)
+ fig.savefig(OUT/'fig_ablation_sensitivity.pdf',bbox_inches='tight');fig.savefig(OUT/'fig_ablation_sensitivity.png',dpi=240,bbox_inches='tight');plt.close(fig)
  files=[RES/'fusion_controlled.json',RES/'external_sensitivity.json',RES/'public_gate_sensitivity.json']+[RES/f'perm_bins{k}_report.json' for k in ks]
- meta={'sources':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files},'outputs':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [OUT/'reviewer_sensitivity.pdf',OUT/'reviewer_sensitivity.png']}}
- (OUT/'reviewer_sensitivity_data.json').write_text(json.dumps(meta,indent=2),encoding='utf-8');print(json.dumps(meta,indent=2))
+ meta={'sources':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files},'outputs':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [OUT/'fig_ablation_sensitivity.pdf',OUT/'fig_ablation_sensitivity.png']}}
+ (OUT/'fig_ablation_sensitivity_data.json').write_text(json.dumps(meta,indent=2),encoding='utf-8');print(json.dumps(meta,indent=2))
 if __name__=='__main__':main()

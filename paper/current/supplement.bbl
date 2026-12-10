@@ -1,0 +1,22 @@
+\begin{thebibliography}{1}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{fu2024contest}
+L.~Fu, Y.~Yu, C.~Xu, M.~Ashby, A.~McDonald, W.~Pan, T.~Deng, I.~Szab{\'o},
+  P.~P. Hanzelik, C.~Kalm{\'a}r, S.~Alatwah, J.~Lee, Well-log-based reservoir
+  property estimation with machine learning: a contest summary, Petrophysics
+  65~(01) (2024) 108--127.
+\newblock \href {https://doi.org/10.30632/PJV65N1-2024a6}
+  {\path{doi:10.30632/PJV65N1-2024a6}}.
+
+\bibitem{pddasig2021}
+{SPWLA PDDA SIG}, 2021 {SPWLA PDDA} machine learning competition: well-log
+  based reservoir property estimation,
+  \url{https://github.com/pddasig/Machine-Learning-Competition-2021}, accessed
+  2026-09-20 (2021).
+
+\end{thebibliography}

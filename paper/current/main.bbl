@@ -1,0 +1,163 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{archie1942}
+G.~E. Archie, The electrical resistivity log as an aid in determining some
+  reservoir characteristics, Transactions of the AIME 146~(01) (1942) 54--62.
+\newblock \href {https://doi.org/10.2118/942054-G}
+  {\path{doi:10.2118/942054-G}}.
+
+\bibitem{wyllie1958}
+M.~R.~J. Wyllie, A.~R. Gregory, G.~H.~F. Gardner, An experimental investigation
+  of factors affecting elastic wave velocities in porous media, Geophysics
+  23~(3) (1958) 459--493.
+\newblock \href {https://doi.org/10.1190/1.1438493}
+  {\path{doi:10.1190/1.1438493}}.
+
+\bibitem{waxman1968}
+M.~H. Waxman, L.~J.~M. Smits, Electrical conductivities in oil-bearing shaly
+  sands, Society of Petroleum Engineers Journal 8~(02) (1968) 107--122.
+\newblock \href {https://doi.org/10.2118/1863-A} {\path{doi:10.2118/1863-A}}.
+
+\bibitem{anifowose2017ensemble}
+F.~A. Anifowose, J.~Labadin, A.~Abdulraheem, Ensemble machine learning: An
+  untapped modeling paradigm for petroleum reservoir characterization, Journal
+  of Petroleum Science and Engineering 151 (2017) 480--487.
+\newblock \href {https://doi.org/10.1016/j.petrol.2017.01.024}
+  {\path{doi:10.1016/j.petrol.2017.01.024}}.
+
+\bibitem{almudhafar2017integrating}
+W.~J. Al-Mudhafar, Integrating well log interpretations for lithofacies
+  classification and permeability modeling through advanced machine learning
+  algorithms, Journal of Petroleum Exploration and Production Technology 7~(4)
+  (2017) 1023--1033.
+\newblock \href {https://doi.org/10.1007/s13202-017-0360-0}
+  {\path{doi:10.1007/s13202-017-0360-0}}.
+
+\bibitem{bressan2020evaluation}
+T.~S. Bressan, M.~{Kehl de Souza}, T.~J. Girelli, F.~{Chemale Junior},
+  Evaluation of machine learning methods for lithology classification using
+  geophysical data, Computers \& Geosciences 139 (2020) 104475.
+\newblock \href {https://doi.org/10.1016/j.cageo.2020.104475}
+  {\path{doi:10.1016/j.cageo.2020.104475}}.
+
+\bibitem{prokhorenkova2018catboost}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V. Dorogush, A.~Gulin, {CatBoost}:
+  unbiased boosting with categorical features, Advances in Neural Information
+  Processing Systems 31 (2018) 6638--6648, arXiv:1706.09516.
+
+\bibitem{ke2017lightgbm}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, T.-Y. Liu,
+  {LightGBM}: a highly efficient gradient boosting decision tree, Advances in
+  Neural Information Processing Systems 30 (2017) 3146--3154.
+
+\bibitem{bai2018tcn}
+S.~Bai, J.~Z. Kolter, V.~Koltun, An empirical evaluation of generic
+  convolutional and recurrent networks for sequence modeling, arXiv preprint
+  arXiv:1803.01271 (2018).
+
+\bibitem{ronneberger2015unet}
+O.~Ronneberger, P.~Fischer, T.~Brox, {U-Net}: Convolutional networks for
+  biomedical image segmentation, in: Medical Image Computing and
+  Computer-Assisted Intervention -- MICCAI 2015, Vol. 9351 of Lecture Notes in
+  Computer Science, Springer, 2015, pp. 234--241.
+\newblock \href {https://doi.org/10.1007/978-3-319-24574-4_28}
+  {\path{doi:10.1007/978-3-319-24574-4_28}}.
+
+\bibitem{zhang2018synthetic}
+D.~Zhang, Y.~Chen, J.~Meng, Synthetic well logs generation via {Recurrent
+  Neural Networks}, Petroleum Exploration and Development 45~(4) (2018)
+  629--639.
+\newblock \href {https://doi.org/10.1016/S1876-3804(18)30068-5}
+  {\path{doi:10.1016/S1876-3804(18)30068-5}}.
+
+\bibitem{imamverdiyev2019lithological}
+Y.~Imamverdiyev, L.~Sukhostat, Lithological facies classification using deep
+  convolutional neural network, Journal of Petroleum Science and Engineering
+  174 (2019) 216--228.
+\newblock \href {https://doi.org/10.1016/j.petrol.2018.11.023}
+  {\path{doi:10.1016/j.petrol.2018.11.023}}.
+
+\bibitem{chen2020deep}
+W.~Chen, L.~Yang, B.~Zha, M.~Zhang, Y.~Chen, Deep learning reservoir porosity
+  prediction based on multilayer long short-term memory network, Geophysics
+  85~(4) (2020) WA213--WA225.
+\newblock \href {https://doi.org/10.1190/geo2019-0261.1}
+  {\path{doi:10.1190/geo2019-0261.1}}.
+
+\bibitem{tian2024novel}
+Y.~Tian, G.~Wang, H.~Li, Y.~Huang, F.~Zhao, Y.~Guo, J.~Gao, J.~Lai, A novel
+  deep learning method based on {2-D CNNs} and {GRUs} for permeability
+  prediction of tight sandstone, Geoenergy Science and Engineering 238 (2024)
+  212851.
+\newblock \href {https://doi.org/10.1016/j.geoen.2024.212851}
+  {\path{doi:10.1016/j.geoen.2024.212851}}.
+
+\bibitem{berger1985}
+J.~O. Berger, Statistical Decision Theory and Bayesian Analysis, 2nd Edition,
+  Springer, New York, 1985.
+\newblock \href {https://doi.org/10.1007/978-1-4757-4286-2}
+  {\path{doi:10.1007/978-1-4757-4286-2}}.
+
+\bibitem{bishop2006}
+C.~M. Bishop, Pattern Recognition and Machine Learning, Springer, New York,
+  2006.
+
+\bibitem{gneiting2007}
+T.~Gneiting, A.~E. Raftery, Strictly proper scoring rules, prediction, and
+  estimation, Journal of the American Statistical Association 102~(477) (2007)
+  359--378.
+\newblock \href {https://doi.org/10.1198/016214506000001437}
+  {\path{doi:10.1198/016214506000001437}}.
+
+\bibitem{pan2010survey}
+S.~J. Pan, Q.~Yang, A survey on transfer learning, IEEE Transactions on
+  Knowledge and Data Engineering 22~(10) (2010) 1345--1359.
+\newblock \href {https://doi.org/10.1109/TKDE.2009.191}
+  {\path{doi:10.1109/TKDE.2009.191}}.
+
+\bibitem{phoon2025trustworthy}
+K.-K. Phoon, Trustworthy data-centric geotechnics, Geodata and AI 1~(1) (2025)
+  100008.
+\newblock \href {https://doi.org/10.1016/j.geoai.2025.100008}
+  {\path{doi:10.1016/j.geoai.2025.100008}}.
+
+\bibitem{volve2018}
+{Equinor}, Volve field data set,
+  \url{https://www.equinor.com/energy/volve-data-sharing}, creative Commons
+  Attribution-NonCommercial-ShareAlike licence; accessed 2026-09-20 (2018).
+
+\bibitem{pddasig2021}
+{SPWLA PDDA SIG}, 2021 {SPWLA PDDA} machine learning competition: well-log
+  based reservoir property estimation,
+  \url{https://github.com/pddasig/Machine-Learning-Competition-2021}, accessed
+  2026-09-20 (2021).
+
+\bibitem{hu2018squeeze}
+J.~Hu, L.~Shen, G.~Sun, Squeeze-and-excitation networks, in: Proceedings of the
+  IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2018, pp.
+  7132--7141.
+\newblock \href {https://doi.org/10.1109/CVPR.2018.00745}
+  {\path{doi:10.1109/CVPR.2018.00745}}.
+
+\bibitem{wu2018group}
+Y.~Wu, K.~He, Group normalization, in: Proceedings of the European Conference
+  on Computer Vision (ECCV), 2018, pp. 3--19.
+\newblock \href {https://doi.org/10.1007/978-3-030-01261-8_1}
+  {\path{doi:10.1007/978-3-030-01261-8_1}}.
+
+\bibitem{vaswani2017attention}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez,
+  {\L}.~Kaiser, I.~Polosukhin, Attention is all you need, in: Advances in
+  Neural Information Processing Systems, Vol.~30, 2017, pp. 5998--6008.
+
+\bibitem{rabiner1989hmm}
+L.~R. Rabiner, A tutorial on hidden {Markov} models and selected applications
+  in speech recognition, Proceedings of the IEEE 77~(2) (1989) 257--286.
+\newblock \href {https://doi.org/10.1109/5.18626} {\path{doi:10.1109/5.18626}}.
+
+\end{thebibliography}

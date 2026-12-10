@@ -9,7 +9,7 @@ import numpy as np
 from paper_style import apply_style, clean_axis, NAVY, TEAL, BLUE, DARK
 
 ROOT = Path(__file__).resolve().parents[1]
-source = ROOT / "experiments" / "reviewer_response" / "results" / "diag_divergence" / "inputs.json"
+source = ROOT / "experiments" / "ablation_sensitivity" / "results" / "diag_divergence" / "inputs.json"
 J = json.loads(source.read_text(encoding="utf-8"))
 rows = sorted([(w[:8], float(v["mean_ks"]), int(v["rows"])) for w, v in J.items()], key=lambda r: -r[1])
 OUT = ROOT / "paper" / "current" / "figures"
@@ -31,7 +31,7 @@ fig.savefig(OUT / "fig9_drift_profile.pdf", bbox_inches="tight")
 fig.savefig(OUT / "fig9_drift_profile_review.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
 meta = {
-    "source": "experiments/reviewer_response/results/diag_divergence/inputs.json",
+    "source": "experiments/ablation_sensitivity/results/diag_divergence/inputs.json",
     "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
     "training_reference": {"median": .181, "range": [.107, .440]},
     "note": "Values unchanged; only visual encoding updated.",
