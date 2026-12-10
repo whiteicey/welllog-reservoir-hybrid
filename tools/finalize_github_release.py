@@ -26,7 +26,7 @@ for p in sorted((ROOT/'paper/current').rglob('*')):
     paper_files[str(p.relative_to(ROOT/'paper/current'))] = record(p)
 paper_manifest = {'source_of_truth':'paper/current','verification':checks,'files':paper_files}
 (ROOT/'paper/current/manifest.json').write_text(json.dumps(paper_manifest,ensure_ascii=False,indent=2),encoding='utf-8')
-selected = ['README.md','AGENTS.md','CITATION.cff','RELEASE_AUDIT.md','docs/reviewer_response.md','docs/main_contact_preview.png','docs/supplement_contact_preview.png','external/pdda2021/run_transfer_pdda2021.py','tools/finalize_github_release.py']
+selected = ['README.md','README.zh.md','AGENTS.md','CITATION.cff','RELEASE_AUDIT.md','docs/reviewer_response.md','docs/main_contact_preview.png','docs/supplement_contact_preview.png','external/pdda2021/run_transfer_pdda2021.py','tools/finalize_github_release.py']
 files = {p:record(ROOT/p) for p in selected}
 for base in ['paper/current','experiments/ablation_sensitivity','experiments/public_v4','reproducibility/public_volve']:
     for p in sorted((ROOT/base).rglob('*')):
